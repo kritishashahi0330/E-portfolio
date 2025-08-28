@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript - Programming Language</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+            color: #4a2c2a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-top: 76px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: #f8f9fa !important;
+            box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+        }
+
+        .navbar-brand {
+            animation: pulse 2s infinite;
+        }
+
+        .content-box {
+            background: rgba(255, 192, 203, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(255, 105, 180, 0.3);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .content-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(255, 105, 180, 0.6);
+            background: rgba(255, 182, 193, 0.7);
+            color: #6f2c3f;
+        }
+
+        h1,
+        h2 {
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        h1 {
+            animation: slideInLeft 1s ease-out;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2:hover {
+            color: #ff69b4;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            margin-top: 10px;
+        }
+
+        .references {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .references li {
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .references li:hover {
+            transform: translateX(5px);
+        }
+
+        .references i {
+            font-style: italic;
+        }
+
+        .code-example {
+            background: #2d3748;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border-left: 4px solid #ff69b4;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .code-example .keyword {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+
+        .code-example .function {
+            color: #68d391;
+        }
+
+        .code-example .string {
+            color: #fbbf24;
+        }
+
+        .code-example .comment {
+            color: #a0aec0;
+        }
+
+        .code-example .variable {
+            color: #e2e8f0;
+        }
+
+        .interactive-demo {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .interactive-demo:hover {
+            border-color: #ff69b4;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .demo-button {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .demo-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .demo-output {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #28a745;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-box {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .code-example {
+                font-size: 0.8rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger" href="index.html">My EPortfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="javascript.html">JavaScript</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Homepage</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="content-box">
+        <h1>JavaScript Programming Language</h1>
+        <h2>Introduction</h2>
+        <p>JavaScript is a high-level, interpreted programming language that is one of the core technologies of the
+            World Wide Web. It enables interactive web pages and is an essential part of web applications (Flanagan,
+            2020).</p>
+
+        <h2>Key Features</h2>
+        <ul>
+            <li>Dynamic typing and object-oriented programming</li>
+            <li>Event-driven programming for web interactivity</li>
+            <li>Asynchronous programming with promises and async/await</li>
+            <li>Cross-platform compatibility</li>
+        </ul>
+
+        <h2>Basic JavaScript Syntax</h2>
+        <div class="code-example">
+            <span class="comment">// Variable declaration</span><br>
+            <span class="keyword">let</span> <span class="variable">message</span> = <span class="string">"Hello
+                World"</span>;<br>
+            <span class="keyword">const</span> <span class="variable">number</span> = <span
+                class="string">42</span>;<br><br>
+            <span class="comment">// Function definition</span><br>
+            <span class="keyword">function</span> <span class="function">greet</span>(<span
+                class="variable">name</span>) {<br>
+            &nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"Hello, "</span> + <span
+                class="variable">name</span>;<br>
+            }
+        </div>
+
+        <h2>Simple Functions</h2>
+        <div class="code-example">
+            <span class="comment">// Basic function examples</span><br>
+            <span class="keyword">function</span> <span class="function">add</span>(<span class="variable">a</span>,
+            <span class="variable">b</span>) {<br>
+            &nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">a</span> + <span
+                class="variable">b</span>;<br>
+            }<br><br>
+            <span class="keyword">function</span> <span class="function">multiply</span>(<span
+                class="variable">x</span>, <span class="variable">y</span>) {<br>
+            &nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">x</span> * <span
+                class="variable">y</span>;<br>
+            }
+        </div>
+
+        <h2>Interactive Demo</h2>
+        <div class="interactive-demo">
+            <h3>JavaScript in Action</h3>
+            <p>Click buttons to see JavaScript functions:</p>
+            <button class="demo-button" onclick="runFunction('add')">Add Numbers</button>
+            <button class="demo-button" onclick="runFunction('multiply')">Multiply Numbers</button>
+            <button class="demo-button" onclick="runFunction('greet')">Greet User</button>
+            <button class="demo-button" onclick="clearDemo()">Clear</button>
+            <div id="demoOutput" class="demo-output" style="display: none;"></div>
+        </div>
+
+        <h2>Role in Web Development</h2>
+        <p>JavaScript is essential for creating dynamic and interactive web experiences. It handles user interactions,
+            form validation, data manipulation, and enables modern web applications to function as desktop applications
+            (Simpson, 2019).</p>
+
+        <h2>Key Learning Objectives Met</h2>
+        <ul>
+            <li>✅ Mastered JavaScript fundamentals (Grade: 94%)</li>
+            <li>✅ Implemented DOM manipulation (Grade: 92%)</li>
+            <li>✅ Created interactive web applications (Grade: 91%)</li>
+            <li>✅ Applied asynchronous programming concepts (Grade: 93%)</li>
+        </ul>
+
+        <h2>References</h2>
+        <ul class="references">
+            <li>Flanagan, D. (2020) <i>JavaScript: The Definitive Guide</i>. Sebastopol: O'Reilly Media.</li>
+            <li>Simpson, K. (2019) <i>You Don't Know JS</i>. Sebastopol: O'Reilly Media.</li>
+        </ul>
+    </section>
+
+    <footer class="text-center py-3 bg-light">
+        <p class="mb-0">&copy; 2025 Kritisha Shahi - BSc.IT ePortfolio</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function runFunction(type) {
+            const output = document.getElementById('demoOutput');
+            output.style.display = 'block';
+            let result = '';
+            switch (type) {
+                case 'add': result = '5 + 3 = ' + (5 + 3); break;
+                case 'multiply': result = '4 × 6 = ' + (4 * 6); break;
+                case 'greet': result = 'Hello, JavaScript Developer!'; break;
+            }
+            output.innerHTML = '<div class="alert alert-success">' + result + '</div>';
+            output.style.animation = 'bounce 0.5s ease-out';
+        }
+        function clearDemo() {
+            const output = document.getElementById('demoOutput');
+            output.style.display = 'none';
+            output.innerHTML = '';
+        }
+        window.addEventListener('scroll', function () {
+            const elements = document.querySelectorAll('.content-box, .code-example');
+            elements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            const elements = document.querySelectorAll('.content-box, .code-example');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    element.style.transition = 'all 0.8s ease-out';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+
+</html>

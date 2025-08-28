@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My EPortfolio - CET138</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+            color: #4a2c2a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 76px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: #f8f9fa !important;
+        }
+
+        .topic-card {
+            background: rgba(255, 192, 203, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(255, 105, 180, 0.3);
+            padding: 1.8rem 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            height: 180px;
+            color: #6f2c3f;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(255, 105, 180, 0.6);
+            background: rgba(255, 182, 193, 0.7);
+            color: #fff;
+        }
+
+        .topic-card h5 {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-card p {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .intro-section {
+            background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+            color: #6f2c3f;
+            border-radius: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .topic-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .topic-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .topic-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .topic-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .topic-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .topic-card {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger" href="index.html">My EPortfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Homepage</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="text-center p-5">
+        <h1 class="fw-bold">CET138 - Full Stack Development</h1>
+    </header>
+
+    <section class="container text-center my-5 p-4 rounded-4 shadow-sm intro-section">
+        <h2 class="fw-bold mb-3">Explore My EPortfolio</h2>
+        <p class="lead mb-0">Showcasing my skills in Full Stack Development — HTML, CSS, Bootstrap, and JavaScript —
+            with interactive examples and clean design.</p>
+    </section>
+
+    <main class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="topic-card" onclick="window.location.href='fullstack.html'">
+                    <h5>Full Stack Development</h5>
+                    <p>A comprehensive overview of front-end and back-end web development with examples.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="topic-card" onclick="window.location.href='html.html'">
+                    <h5>HTML</h5>
+                    <p>Learn how to structure web pages with HTML elements and semantic markup.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="topic-card" onclick="window.location.href='css.html'">
+                    <h5>CSS</h5>
+                    <p>Style and format web pages using Cascading Style Sheets with practical demos.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="topic-card" onclick="window.location.href='bootstrap.html'">
+                    <h5>Bootstrap</h5>
+                    <p>Build responsive, mobile-first websites quickly using the Bootstrap framework.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="topic-card" onclick="window.location.href='javascript.html'">
+                    <h5>JavaScript</h5>
+                    <p>Add interactivity to websites with JavaScript programming concepts.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-3 bg-light">
+        <p class="mb-0">&copy; 2025 Kritisha Shahi - CET138</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', function () { console.log('Page loaded with constant navbar'); });</script>
+</body>
+
+</html>
